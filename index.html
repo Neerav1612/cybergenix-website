@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberGenix Security Pvt Ltd</title>
+  <meta name="description" content="Enterprise MDR, pentesting, cloud security, incident response and training by CyberGenix Security" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap');
+    :root {
+      --bg-1: #081026;
+      --bg-2: #020617;
+      --accent: #00d0ff;
+      --accent-2: #7c3aed;
+      --muted: #93a3bf;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0; height: 100%; font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      color: #e6eef8;
+      overflow-x: hidden;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0; left: 0;
+      backdrop-filter: blur(6px);
+      background: rgba(6,8,20,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      cursor: pointer;
+      color: #00d0ff;
+    }
+    .logo img {
+      height: 44px;
+      width: auto;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 6px;
+    }
+    nav a {
+      margin-left: 24px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    nav a.btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      padding: 10px 18px;
+      border-radius: 10px;
+      color: #021025;
+      font-weight: 700;
+      margin-left: 30px;
+      transition: background 0.3s ease;
+    }
+    nav a.btn-primary:hover {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    }
+    main {
+      padding: 100px 24px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 40px;
+      align-items: center;
+    }
+    main h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      margin-bottom: 12px;
+    }
+    main p.lead {
+      color: #c7d6ee;
+      font-size: 18px;
+      line-height: 1.5;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+    .btn-primary-main {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #021025;
+      text-decoration: none;
+      font-size: 18px;
+      margin-right: 16px;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-secondary-main {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.2);
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .btn-secondary-main:hover {
+      background: var(--accent);
+      color: #021025;
+      border-color: var(--accent);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .service-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 18px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(12,18,34,0.6);
+    }
+    .service-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .service-card h4 {
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    aside.hero-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(12,18,34,0.5);
+    }
+    aside.hero-image img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+    section {
+      max-width: 1200px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+      z-index: 2;
+      position: relative;
+    }
+    section h2 {
+      font-weight: 800;
+      font-size: 32px;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+    section p.section-description {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 36px;
+      max-width: 720px;
+    }
+    .about-grid, .team-grid, .blog-grid {
+      display: grid;
+      gap: 22px;
+    }
+    .about-grid {
+      grid-template-columns: 1fr 420px;
+      align-items: center;
+    }
+    .about-grid img {
+      border-radius: 12px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(12,18,34,0.4);
+    }
+    .team-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .team-member {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .team-member:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(12,18,34,0.6);
+    }
+    .team-member img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .team-member h4 {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .team-member p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.3;
+    }
+    .blog-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .blog-post {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .blog-post:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(12,18,34,0.6);
+    }
+    .blog-post img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .blog-post-content {
+      padding: 16px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .blog-post-content h4 {
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .blog-post-content p {
+      flex-grow: 1;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .blog-post-content a {
+      align-self: flex-start;
+      font-weight: 600;
+      color: var(--accent-2);
+      font-size: 15px;
+      text-decoration: none;
+      border: 1.5px solid var(--accent-2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .blog-post-content a:hover {
+      background: var(--accent-2);
+      color: #021025;
+    }
+    form.contact-form {
+      max-width: 480px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 24px;
+      color: var(--muted);
+    }
+    form.contact-form label {
+      display: block;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    form.contact-form input,
+    form.contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: #e6eef8;
+      font-size: 16px;
+      resize: vertical;
+    }
+    form.contact-form input::placeholder,
+    form.contact-form textarea::placeholder {
+      color: var(--muted);
+    }
+    form.contact-form button {
+      margin-top: 12px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none;
+      border-radius: 12px;
+      color: #021025;
+      font-weight: 700;
+      padding: 14px 0;
+      width: 100%;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    form.contact-form button:hover {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.02);
+      margin-top: 80px;
+      user-select: none;
+    }
+    /* Responsive */
+    @media (max-width: 980px) {
+      main {
+        grid-template-columns: 1fr;
+        padding-top: 120px;
+      }
+      .services-grid, .team-grid, .blog-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .about-grid {
+        grid-template-columns: 1fr !important;
+      }
+      aside.hero-image {
+        margin-top: 40px;
+      }
+      nav {
+        display: none;
+      }
+      header {
+        justify-content: center;
+      }
+    }
+    #grid-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="grid-canvas"></canvas>
+  <header>
+    <a href="#" class="logo" aria-label="CyberGenix Security">
+      <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2022/11/cybergenix-logo-white.svg" alt="CyberGenix Security Logo" />
+      CyberGenix Security
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-primary">Get Assessment</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <span style="color: var(--muted); font-weight: 600;">Trusted • Training • Incident Response</span>
+      <h1>Welcome to CyberGenix Security Pvt Ltd.</h1>
+      <p class="lead">CyberGenix Security protects digital infrastructure with Managed Detection & Response, penetration testing, cloud security, compliance, and hands-on cybersecurity training for students and enterprises.</p>
+      <a href="#contact" class="btn-primary-main">Request Assessment</a>
+      <a href="#services" class="btn-secondary-main">Explore Services</a>
+
+      <div class="services-grid" style="margin-top: 40px;">
+        <div class="service-card">
+          <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/02/mdr-icon.png" alt="Managed Detection & Response" />
+          <h4>Managed Detection & Response</h4>
+          <p>24/7 SOC, threat hunting, SIEM & SOAR orchestration to keep you defended around the clock.</p>
+        </div>
+        <div class="service-card">
+          <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/02/penetration-testing-icon.png" alt="Penetration Testing & Red Team" />
+          <h4>Penetration Testing & Red Team</h4>
+          <p>Realistic simulations, web/API/mobile testing and actionable remediation reports.</p>
+        </div>
+        <div class="service-card">
+          <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/02/cloud-security-icon.png" alt="Cloud Security & IaC Scanning" />
+          <h4>Cloud Security & IaC Scanning</h4>
+          <p>CSPM, IaC checks, container hardening and runtime protection for cloud-native stacks.</p>
+        </div>
+      </div>
+    </section>
+    <aside class="hero-image" aria-label="Hero banner image">
+      <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2022/12/cybergenix-hero-banner.jpg" alt="CyberGenix Security Hero Banner" />
+    </aside>
+  </main>
+  <section id="about" class="about-grid">
+    <div>
+      <h2>About Us</h2>
+      <p class="section-description">We protect the digital world from cyber threats, equip the next generation with cybersecurity skills, and provide unparalleled consultancy services.</p>
+      <p>Our mission is to provide enterprise-grade defense while democratizing cyber education through workshops and hands-on training for schools and colleges.</p>
+    </div>
+    <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/about-us-image.jpg" alt="About CyberGenix Security" />
+  </section>
+  <section id="services">
+    <h2>Services</h2>
+    <p class="section-description">Tailored cybersecurity services and training offerings.</p>
+    <div class="services-grid" style="margin-top:0;">
+      <div class="service-card">
+        <h4>Cybersecurity & Software Development</h4>
+        <p>Custom secure software, devsecops integration and long-term project support.</p>
+      </div>
+      <div class="service-card">
+        <h4>Workshops & Training</h4>
+        <p>Cybersecurity awareness workshops and practical training for students and professionals.</p>
+      </div>
+      <div class="service-card">
+        <h4>Event & Project Management</h4>
+        <p>End-to-end project handling and secure event conduction services.</p>
+      </div>
+    </div>
+  </section>
+  <section id="team">
+    <h2>Our Team</h2>
+    <p class="section-description">Experienced security practitioners and educators.</p>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/divyansh.jpg" alt="Divyansh Mishra" />
+        <h4>Divyansh Mishra</h4>
+        <p>Founder & Lead Security Consultant</p>
+      </div>
+      <div class="team-member">
+        <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/team-member2.jpg" alt="Team Member" />
+        <h4>Jane Doe</h4>
+        <p>Cloud Security Specialist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/team-member3.jpg" alt="Team Member" />
+        <h4>John Smith</h4>
+        <p>Incident Response Lead</p>
+      </div>
+    </div>
+  </section>
+  <section id="blog">
+    <h2>Latest Blog Posts</h2>
+    <p class="section-description">Insights and news from CyberGenix experts.</p>
+    <div class="blog-grid">
+      <div class="blog-post">
+        <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/blog1.jpg" alt="Blog Post 1" />
+        <div class="blog-post-content">
+          <h4>Understanding Zero Trust Security</h4>
+          <p>An overview of zero trust concepts and why it's crucial for modern enterprises.</p>
+          <a href="#">Read More</a>
+        </div>
+      </div>
+      <div class="blog-post">
+        <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/blog2.jpg" alt="Blog Post 2" />
+        <div class="blog-post-content">
+          <h4>Top 5 Phishing Attack Techniques</h4>
+          <p>How attackers trick users and how to defend yourself effectively.</p>
+          <a href="#">Read More</a>
+        </div>
+      </div>
+      <div class="blog-post">
+        <img src="https://www.cybergenixsecurity.com/wp-content/uploads/2023/01/blog3.jpg" alt="Blog Post 3" />
+        <div class="blog-post-content">
+          <h4>Cloud Security Best Practices</h4>
+          <p>Tips to harden your cloud infrastructure and keep your data safe.</p>
+          <a href="#">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" style="padding-bottom: 100px;">
+    <h2>Contact Us</h2>
+    <p class="section-description">Send us a message and request your free cybersecurity assessment.</p>
+    <form class="contact-form" action="#" method="post" onsubmit="return false;">
+      <label for="name">Name*</label>
+      <input id="name" type="text" name="name" placeholder="Your full name" required />
+      <label for="email">Email*</label>
+      <input id="email" type="email" name="email" placeholder="Your email address" required />
+      <label for="subject">Subject</label>
+      <input id="subject" type="text" name="subject" placeholder="Subject (optional)" />
+      <label for="message">Message*</label>
+      <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+  <footer>
+    &copy; 2025 CyberGenix Security Pvt Ltd. All rights reserved.
+  </footer>
+
+<script>
+  // 3D Grid Glow animated background canvas
+  const canvas = document.getElementById('grid-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  let points = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    points = [];
+    let gridSize = 70;
+    for(let x = 0; x <= w; x += gridSize){
+      for(let y = 0; y <= h; y += gridSize){
+        points.push({x, y, phase: Math.random()*Math.PI*2});
+      }
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw() {
+    ctx.clearRect(0,0,w,h);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(0,208,255,0.3)';
+    ctx.shadowColor = 'rgba(0,208,255,0.9)';
+    ctx.shadowBlur = 12;
+
+    // Animate points pulsing in z-depth effect
+    points.forEach(p => {
+      p.phase += 0.02;
+      let offset = Math.sin(p.phase)*8;
+      let px = p.x;
+      let py = p.y + offset;
+
+      // Draw vertical line
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px, py + 50 + offset);
+      ctx.stroke();
+
+      // Draw horizontal line
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px + 50 + offset, py);
+      ctx.stroke();
+
+      // Draw glowing dot
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(0,208,255,${0.3 + (Math.sin(p.phase)*0.3)})`;
+      ctx.shadowColor = 'rgba(0,208,255,0.9)';
+      ctx.shadowBlur = 15;
+      ctx.arc(px, py, 3 + Math.sin(p.phase)*2, 0, Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
